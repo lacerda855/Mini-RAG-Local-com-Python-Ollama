@@ -1,0 +1,1 @@
+O projeto utiliza Python e SQL para perfilamento, qualidade e reconciliação de bases de dados, observando a governança e a privacidade das informações.
