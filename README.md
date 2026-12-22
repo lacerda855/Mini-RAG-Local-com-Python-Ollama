@@ -52,9 +52,18 @@ correspondente instalado no Ollama.
 Coloque os arquivos de texto que deseja consultar na pasta `docs/`. São lidos
 arquivos `.txt` diretamente nessa pasta; subpastas não são percorridas.
 
-Se `docs/` não existir ao iniciar a aplicação, ela será criada junto com um
-arquivo de exemplo. Se a pasta existir, mas não contiver arquivos `.txt`, a
-aplicação informará que não encontrou documentos.
+O caminho padrão é `docs/`, relativo à pasta do projeto. Se a pasta não existir
+ou não contiver arquivos `.txt` válidos em UTF-8, a aplicação informará como
+adicionar documentos. Ela não cria conteúdo de exemplo automaticamente.
+
+As configurações podem ser definidas por variáveis de ambiente:
+
+| Variável | Padrão | Uso |
+| --- | --- | --- |
+| `OLLAMA_URL` | `http://127.0.0.1:11434/api/generate` | Endpoint da API de geração |
+| `OLLAMA_MODEL` | `qwen2.5:3b` | Modelo instalado no Ollama |
+| `OLLAMA_TIMEOUT` | `120` | Tempo limite da chamada, em segundos |
+| `RAG_DOCS_DIR` | `docs/` do projeto | Pasta com documentos TXT |
 
 ## Como executar
 
@@ -81,8 +90,9 @@ A aplicação pede ao modelo uma resposta JSON com estas chaves:
 ```
 
 `confianca` deve ser `alta`, `media` ou `baixa`. A resposta é validada antes de
-ser exibida. Embora o prompt oriente o modelo a responder apenas com base nos
-trechos recuperados, a qualidade e a fidelidade da resposta dependem do modelo.
+ser exibida, incluindo o formato e os nomes das fontes contra os arquivos
+enviados ao modelo. O prompt orienta o modelo a usar somente os trechos
+recuperados; a fidelidade ainda depende do modelo e da qualidade dos documentos.
 
 ## Testes
 
